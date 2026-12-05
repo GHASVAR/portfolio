@@ -48,7 +48,6 @@ export interface Profile {
   title: string;
   identity: string;
   university: string;
-  nodet: string;
   email: string;
   linkedinUrl: string;
   telegramUrl: string;

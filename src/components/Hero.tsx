@@ -11,11 +11,7 @@ export function Hero() {
           <h1 className={styles.name}>{profile.faName}</h1>
           <p className={styles.identity}>{profile.identity}</p>
           <p className={styles.strip}>
-            {profile.university} ·{" "}
-            <span dir="ltr" className="tech">
-              {profile.nodet}
-            </span>{" "}
-            · {toPersianDigits(identityCounts.research)} پژوهش ·{" "}
+            {profile.university} · {toPersianDigits(identityCounts.research)} پژوهش ·{" "}
             {toPersianDigits(identityCounts.projects)} پروژه
           </p>
         </div>
