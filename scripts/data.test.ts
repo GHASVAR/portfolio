@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { areasOfInterest } from "../src/data/areasOfInterest.ts";
 import { formatResearchDate } from "../src/data/format.ts";
-import { projects } from "../src/data/projects.ts";
+import { projects, statusLabels } from "../src/data/projects.ts";
 import { kindLabels, research } from "../src/data/research.ts";
 import { skills } from "../src/data/skills.ts";
 import { navItems, identityCounts, toPersianDigits } from "../src/data/nav.ts";
@@ -119,4 +119,43 @@ test("تاریخ نامعتبر پژوهش → خطا (S4: ۱۳ ماه یا رو
 test("آیتم پژوهش بدون لینک/تاریخ/خلاصه معتبر است (کارت ناقص نمی‌شود)", () => {
   const bare = { id: "r-bare", title: "عنوان", kind: "article-review" as const };
   assert.doesNotThrow(() => validateDataset(projects, [bare], skills));
+});
+
+// ——— ticket 07 ———
+
+test("پروژه‌ی برنامه‌ریزی‌شده بدون goal → خطا (قاعده‌ی ۷۴ spec)", () => {
+  const noGoal = { id: "p-nogoal", title: "عنوان", status: "planned" as const };
+  assert.throws(() => validateDataset([noGoal], research, skills), /هدف ندارد/);
+});
+
+test("پروژه‌ی برنامه‌ریزی‌شده با summary → خطا (تکمیل‌شده‌نمایی ممنوع)", () => {
+  const withSummary = {
+    id: "p-fake",
+    title: "عنوان",
+    status: "planned" as const,
+    goal: "هدف واقعی",
+    summary: "دستاورد ساختگی",
+  };
+  assert.throws(() => validateDataset([withSummary], research, skills), /خلاصه/);
+});
+
+test("هدف placeholder («ثبت نشده») دیگر در داده نیست (متن تأییدشده جایگزین شد)", () => {
+  for (const p of projects) assert.ok(!p.goal?.includes("ثبت نشده"), p.id);
+});
+
+test("نگاشت برچسب وضعیت کامل و مطابق واژگان تیکت است", () => {
+  assert.deepEqual(statusLabels, {
+    completed: "تکمیل‌شده",
+    "in-progress": "در حال انجام",
+    planned: "برنامه‌ریزی‌شده",
+  });
+});
+
+test("پورتفولیو تا انتشار «در حال انجام» است و plannedها فقط هدف‌اند", () => {
+  assert.equal(projects.find((p) => p.id === "p-portfolio")?.status, "in-progress");
+  for (const p of projects.filter((x) => x.status === "planned")) {
+    assert.ok(p.goal && p.goal.length > 0, p.id);
+    assert.equal(p.summary, undefined, p.id);
+    assert.equal(p.repoUrl, undefined, p.id);
+  }
 });

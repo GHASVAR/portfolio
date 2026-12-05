@@ -31,6 +31,15 @@ export function validateDataset(
   for (const project of p) {
     if (!STATUSES.includes(project.status))
       errors.push(`وضعیت نامعتبر در پروژه ${project.id}: ${project.status}`);
+    // قاعده‌ی ۷۴ spec: برنامه‌ریزی‌شده = فقط عنوان + هدف؛ summary یعنی «تکمیل‌شده‌نمایی».
+    if (project.status === "planned") {
+      if (!project.goal)
+        errors.push(`پروژه‌ی برنامه‌ریزی‌شده‌ی ${project.id} هدف ندارد`);
+      if (project.summary)
+        errors.push(
+          `پروژه‌ی برنامه‌ریزی‌شده‌ی ${project.id} نباید خلاصه‌ی دستاورد داشته باشد`,
+        );
+    }
   }
 
   for (const item of r) {
