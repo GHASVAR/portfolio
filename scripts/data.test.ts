@@ -5,7 +5,8 @@ import { areasOfInterest } from "../src/data/areasOfInterest.ts";
 import { formatResearchDate } from "../src/data/format.ts";
 import { projects, statusLabels } from "../src/data/projects.ts";
 import { kindLabels, research } from "../src/data/research.ts";
-import { skills } from "../src/data/skills.ts";
+import { skills, levelLabels } from "../src/data/skills.ts";
+import { contactMethods, copyrightNotice, profile } from "../src/data/profile.ts";
 import { navItems, identityCounts, toPersianDigits } from "../src/data/nav.ts";
 import { validateData, validateDataset } from "../src/data/validate.ts";
 
@@ -158,4 +159,36 @@ test("پورتفولیو تا انتشار «در حال انجام» است و 
     assert.equal(p.summary, undefined, p.id);
     assert.equal(p.repoUrl, undefined, p.id);
   }
+});
+
+// ——— ticket 08 ———
+
+test("نگاشت سطح مهارت کامل است و هیچ مهارتی mastered نیست", () => {
+  assert.deepEqual(levelLabels, {
+    learning: "در حال یادگیری",
+    developing: "در حال توسعه",
+    mastered: "مسلط",
+  });
+  for (const s of skills) assert.notEqual(s.level, "mastered", s.id);
+});
+
+test("evidence در v1 روی هیچ مهارتی ثبت نشده (تصمیم علی ۲۰۲۶-۱۲-۰۶)", () => {
+  for (const s of skills) assert.equal(s.evidence, undefined, s.id);
+});
+
+test("سه راه تماس از profile مشتق‌اند؛ GitHub و هیچ آدرس جدیدی نیست", () => {
+  assert.deepEqual(
+    contactMethods.map((m) => m.href),
+    [
+      `mailto:${profile.email}`,
+      profile.linkedinUrl,
+      profile.telegramUrl,
+    ],
+  );
+  assert.equal(contactMethods.length, 3);
+  for (const m of contactMethods) assert.ok(!/github/i.test(m.href), m.id);
+});
+
+test("کپی‌رایت عیناً «© ۱۴۰۵ علی قسوری» بدون سال میلادی", () => {
+  assert.equal(copyrightNotice, "© ۱۴۰۵ علی قسوری");
 });

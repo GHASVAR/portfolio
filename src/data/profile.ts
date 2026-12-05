@@ -10,3 +10,14 @@ export const profile: Profile = {
   linkedinUrl: "https://www.linkedin.com/in/ali-ghasvari-893147395/",
   telegramUrl: "https://t.me/ghasvari86",
 };
+
+// سه راه واقعی تماس — تک‌منبع برای Contact و Footer (تصمیم علی ۲۰۲۶-۱۲-۰۶:
+// فوتر فقط همین سه لینک، بدون انکرهای داخلی، بدون GitHub).
+export const contactMethods = [
+  { id: "email", label: profile.email, href: `mailto:${profile.email}` },
+  { id: "linkedin", label: "LinkedIn", href: profile.linkedinUrl },
+  { id: "telegram", label: "Telegram", href: profile.telegramUrl },
+] as const;
+
+// متن کپی‌رایت عیناً دیکته‌شده (رقم فارسی، بدون سال میلادی).
+export const copyrightNotice = "© ۱۴۰۵ علی قسوری";

@@ -1,7 +1,13 @@
-import type { Skill } from "./types.ts";
+import type { Skill, SkillLevel } from "./types.ts";
 
-// سطوح دقیقاً مطابق جدول تأییدشده Q25؛ «مسلط» در v1 وجود ندارد.
-// evidence: تا تأیید علی با آیتم واقعی (Open Question ticket 08) ثبت نمی‌شود.
+// سطوح دقیقاً مطابق جدول تأییدشده Q25؛ «مسلط» در v1 روی هیچ مهارتی نیست
+// (رشته‌اش فقط در نگاشت تایپ‌شده وجود دارد).
+// تصمیم علی ۲۰۲۶-۱۲-۰۶: evidence در نسخه اول خالی می‌ماند — هیچ شاهد غیرواقعی لینک نمی‌شود.
+export const levelLabels: Record<SkillLevel, string> = {
+  learning: "در حال یادگیری",
+  developing: "در حال توسعه",
+  mastered: "مسلط",
+};
 export const skills: Skill[] = [
   { id: "s-python", name: "پایتون", latinName: "Python", level: "learning" },
   { id: "s-sql", name: "اس‌کیو‌ال", latinName: "SQL", level: "learning" },

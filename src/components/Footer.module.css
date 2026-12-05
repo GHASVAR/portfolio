@@ -1,0 +1,37 @@
+.footer {
+  border-block-start: 1px solid rgb(232 224 207 / 0.15);
+}
+
+.inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+.copy {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--fg-muted); /* dark-soft روی dark ≈ ۸.۴ — AA */
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.link {
+  font-size: var(--fs-small);
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(232 224 207 / 0.4);
+}

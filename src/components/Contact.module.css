@@ -1,0 +1,33 @@
+/* ریتم تیره↔روشن از .surface-dark در globals؛ این ماژول فقط چیدمان */
+.inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* paper روی dark ≈ ۱۳.۵ — AA؛ focus ring طلائی از surface-dark */
+.link {
+  display: inline-block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-gold); /* تزئینی */
+}
