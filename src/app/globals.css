@@ -1,10 +1,106 @@
+/* ===== Design Tokens — جهت B (تأییدشده) =====
+   نسبت‌های کنتراست محاسبه‌شده (WCAG AA، عددی):
+   ink روی paper ≈ 13.0 | paper روی dark ≈ 13.5 | gold روی dark ≈ 6.9
+   gold روی paper ≈ 2.0 (فقط تزئینی/غیرمتن) | brick روی paper ≈ 5.1 | brick روی dark ≈ 2.7 (تزئینی)
+   ink-soft روی paper ≈ 5.7 | dark-soft روی dark ≈ 8.4
+   نهایی‌سازی هکس‌ها و سنجش مرورگری: ticket 09 */
+:root {
+  --color-paper: #e8e0cf;
+  --color-sand: #d9c7a9;
+  --color-ink: #1b1d22;
+  --color-ink-soft: #59544c;
+  --color-dark: #16181d;
+  --color-dark-soft: #b9b2a3;
+  --color-gold: #c99a4b;
+  --color-brick: #8c4a38;
+  /* سémantic بازار — فقط برای داده‌ی مالی، نه وضعیت پروژه‌ها (Q2/US6) */
+  --color-market-up: #2e9e5b;
+  --color-market-down: #c0392b;
+  /* برچسب وضعیت پروژه: متن همیشه ink + برچسب متنی الزامی؛ فقط پس‌زمینه فرق می‌کند */
+  --status-completed-bg: #d8cbb0;
+  --status-progress-bg: #e4cda8;
+  --status-planned-bg: #d5cfc6;
+  --focus-ring: var(--color-ink);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 6rem;
+
+  --lh-fa: 1.8;
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  --fs-display: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+
+  --container: min(72rem, 92vw);
+
+  /* shortcut: متغیر CSS در media query قابل استفاده نیست؛ breakpoints اولیه
+     40rem/64rem/80rem به‌صورت literal در کامپوننت‌ها. نهایی‌سازی با تست
+     چیدمان واقعی — ticket 09. */
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: var(--font-vazir), system-ui, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-fa);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* زیرساخت سطوح تیره (Hero/Contact/Footer در ticket 04+):
+   کلاس surface-dark متغیرهای محلی را عوض می‌کند؛ کامپوننت‌ها فقط از varها استفاده کنند */
+.surface-dark {
+  background: var(--color-dark);
+  color: var(--color-paper);
+  --focus-ring: var(--color-gold);
+  --fg-muted: var(--color-dark-soft);
+}
+
+.surface-light {
+  --fg-muted: var(--color-ink-soft);
+}
+
+/* ابزار اعداد/عبارات فنی دوجهته (قاعده Q17): <span dir="ltr" class="tech"> */
+.tech {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-feature-settings: "tnum";
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
