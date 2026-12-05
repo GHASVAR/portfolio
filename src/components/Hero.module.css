@@ -1,6 +1,5 @@
 .hero {
   position: relative;
-  overflow: hidden;
 }
 
 /* شبکه نقطه‌چین `+` — فقط تزئینی، روی pseudo-element پس خارج از درخت دسترس‌پذیری */
@@ -56,6 +55,7 @@
 
 .portrait {
   aspect-ratio: 4 / 5;
+  width: 100%;
   max-width: 26rem;
   justify-self: center;
   border: 1px solid rgb(232 224 207 / 0.25);
@@ -113,12 +113,18 @@
   .inner {
     grid-template-columns: 1.35fr 1fr;
     align-items: center;
-    padding-block: var(--space-8) 8rem;
+    padding-block-start: var(--space-8);
   }
+}
 
+/* کارت شناور فقط از 80rem (code-review F1): در 64–80rem ستون متن باریک است و
+   کارت absolute روی identity/strip می‌افتد؛ آنجا static می‌ماند. در ≥80rem
+   گوشه پایین-شروع (راست در RTL) نصفه بیرون از لبه hero — اندازه‌گیری iframe
+   1280px: بدون هم‌پوشانی با متن (strip bottom 410) و پرتره (bottom 359). */
+@media (min-width: 80rem) {
   .talk {
     position: absolute;
-    inset-block-end: 2rem;
+    inset-block-end: -2rem;
     inset-inline-start: 4vw;
   }
 }

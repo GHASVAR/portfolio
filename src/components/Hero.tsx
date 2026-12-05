@@ -11,9 +11,9 @@ export function Hero() {
           <h1 className={styles.name}>{profile.faName}</h1>
           <p className={styles.identity}>{profile.identity}</p>
           <p className={styles.strip}>
-            دانشگاه تهران ·{" "}
+            {profile.university} ·{" "}
             <span dir="ltr" className="tech">
-              NODET
+              {profile.nodet}
             </span>{" "}
             · {toPersianDigits(identityCounts.research)} پژوهش ·{" "}
             {toPersianDigits(identityCounts.projects)} پروژه
@@ -46,7 +46,7 @@ export function Hero() {
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="لینکدین علی قسوری"
+                aria-label={`${profile.faName} در لینکدین`}
               >
                 LinkedIn
               </a>
@@ -58,7 +58,7 @@ export function Hero() {
                 href={profile.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="تلگرام علی قسوری"
+                aria-label={`${profile.faName} در تلگرام`}
               >
                 Telegram
               </a>

@@ -52,10 +52,9 @@ test("شناسه تکراری بین پروژه/پژوهش → خطا", () => {
   assert.throws(() => validateDataset(bad, research, skills), /تکراری/);
 });
 
-test("ارقام روایی → فارسی؛ حروف/شناسه لاتین دست‌نخورده", () => {
+test("ارقام شمارنده → فارسی (امضای number در TS از کاربرد رشته‌ای جلوگیری می‌کند)", () => {
   assert.equal(toPersianDigits(2026), "۲۰۲۶");
-  assert.equal(toPersianDigits("Python 3.13"), "Python ۳.۱۳");
-  assert.equal(toPersianDigits("NODET"), "NODET");
+  assert.equal(toPersianDigits(4), "۴");
 });
 
 test("شمارنده‌های ناوبری از طول داده مشتق‌اند (نه hard-code)", () => {

@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile.ts";
-import { navItems, toPersianDigits } from "@/data/nav.ts";
+import { contactLabel, navItems, toPersianDigits } from "@/data/nav.ts";
 import styles from "./SiteNav.module.css";
 
 export function SiteNav() {
@@ -22,7 +22,7 @@ export function SiteNav() {
           ))}
         </ul>
         <a href="#contact" className={styles.cta}>
-          تماس
+          {contactLabel}
         </a>
       </nav>
     </header>

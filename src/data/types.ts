@@ -47,6 +47,8 @@ export interface Profile {
   latinName: string;
   title: string;
   identity: string;
+  university: string;
+  nodet: string;
   email: string;
   linkedinUrl: string;
   telegramUrl: string;
