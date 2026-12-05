@@ -1,0 +1,66 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  color: var(--color-paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* موبایل: فقط نام + دکمه تماس (بدون drawer/همبرگر، تصمیم Q22) */
+.links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.link {
+  color: var(--fg-muted); /* dark-soft/dark ≈ 8.4 — AA */
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-paper);
+}
+
+.count {
+  color: var(--color-gold); /* gold/dark ≈ 6.9 — AA */
+  font-size: var(--fs-small);
+  margin-inline-start: var(--space-1);
+}
+
+.cta {
+  background: var(--color-gold);
+  color: var(--color-dark); /* gold/dark ≈ 6.9 — AA */
+  text-decoration: none;
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .links {
+    display: flex;
+  }
+
+  .cta {
+    display: none;
+  }
+}

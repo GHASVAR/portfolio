@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { areasOfInterest } from "../src/data/areasOfInterest.ts";
 import { projects } from "../src/data/projects.ts";
 import { research } from "../src/data/research.ts";
 import { skills } from "../src/data/skills.ts";
+import { navItems, identityCounts, toPersianDigits } from "../src/data/nav.ts";
 import { validateData, validateDataset } from "../src/data/validate.ts";
 
 test("داده‌ی واقعی معتبر است", () => {
@@ -48,4 +50,24 @@ test("نوع پژوهش نامعتبر → خطا", () => {
 test("شناسه تکراری بین پروژه/پژوهش → خطا", () => {
   const bad = [...projects, { ...projects[0] }];
   assert.throws(() => validateDataset(bad, research, skills), /تکراری/);
+});
+
+test("ارقام روایی → فارسی؛ حروف/شناسه لاتین دست‌نخورده", () => {
+  assert.equal(toPersianDigits(2026), "۲۰۲۶");
+  assert.equal(toPersianDigits("Python 3.13"), "Python ۳.۱۳");
+  assert.equal(toPersianDigits("NODET"), "NODET");
+});
+
+test("شمارنده‌های ناوبری از طول داده مشتق‌اند (نه hard-code)", () => {
+  const counts = Object.fromEntries(
+    navItems.filter((i) => i.count !== undefined).map((i) => [i.id, i.count]),
+  );
+  assert.deepEqual(counts, {
+    areas: areasOfInterest.length,
+    research: research.length,
+    projects: projects.length,
+    skills: skills.length,
+  });
+  assert.equal(identityCounts.research, research.length);
+  assert.equal(identityCounts.projects, projects.length);
 });

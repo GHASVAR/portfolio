@@ -1,5 +1,8 @@
-const sections = [
-  { id: "hero", label: "Hero" },
+import { Hero } from "@/components/Hero.tsx";
+import { SiteNav } from "@/components/SiteNav.tsx";
+
+// بخش‌های باقی‌مانده placeholder‌اند تا تیکت‌های ۰۵–۰۸؛ idها برای انکراسکرول لازم‌اند.
+const placeholders = [
   { id: "about", label: "درباره‌من و تحصیلات" },
   { id: "areas", label: "حوزه‌های علاقه‌مندی" },
   { id: "research", label: "پژوهش و بینش‌ها" },
@@ -10,12 +13,16 @@ const sections = [
 
 export default function Home() {
   return (
-    <main>
-      {sections.map((s) => (
-        <section key={s.id} id={s.id}>
-          <h2>{s.label}</h2>
-        </section>
-      ))}
-    </main>
+    <>
+      <SiteNav />
+      <main>
+        <Hero />
+        {placeholders.map((s) => (
+          <section key={s.id} id={s.id} className="surface-light">
+            <h2>{s.label}</h2>
+          </section>
+        ))}
+      </main>
+    </>
   );
 }

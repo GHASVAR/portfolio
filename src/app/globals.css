@@ -81,6 +81,10 @@ body {
   --fg-muted: var(--color-ink-soft);
 }
 
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 /* ابزار اعداد/عبارات فنی دوجهته (قاعده Q17): <span dir="ltr" class="tech"> */
 .tech {
   direction: ltr;
