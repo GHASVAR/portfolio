@@ -1,0 +1,20 @@
+import { about } from "@/data/about.ts";
+import { navLabel } from "@/data/nav.ts";
+import styles from "./About.module.css";
+
+export function About() {
+  return (
+    <section id="about" className="surface-light">
+      <div className={styles.inner}>
+        <h2 className={styles.title}>{navLabel("about")}</h2>
+        <p className={styles.bio}>{about.bio}</p>
+        {/* سفر یادگیری: روایت متنی؛ تایم‌لاین بصری نه (spec/ticket 05) */}
+        {about.journey.map((p, i) => (
+          <p key={i} className={styles.para}>
+            {p}
+          </p>
+        ))}
+      </div>
+    </section>
+  );
+}

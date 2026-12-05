@@ -42,6 +42,11 @@ export interface AreaOfInterest {
   why?: string;
 }
 
+export interface About {
+  bio: string;
+  journey: string[];
+}
+
 export interface Profile {
   faName: string;
   latinName: string;

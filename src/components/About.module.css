@@ -1,0 +1,26 @@
+.inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* shortcut: سقف 46rem برای خوانایی خطوط فارسی (سطر خیلی بلند چشم را گم می‌کند)؛
+   بازنگری در کالیبراسیون بصری ticket 09. */
+.bio,
+.para {
+  margin: 0;
+  max-width: 46rem;
+}
+
+.bio {
+  font-size: var(--fs-body);
+}

@@ -17,6 +17,11 @@ export interface NavItem {
 
 export const contactLabel = "تماس";
 
+// برچسب بخش از همان navItems (منبع یکی؛ code-review F4).
+export function navLabel(id: string): string {
+  return navItems.find((n) => n.id === id)?.label ?? id;
+}
+
 // شمارنده‌ها از طول همان آرایه‌های داده مشتق‌اند (spec: hard-code ممنوع).
 // hero در ناوبری دسکتاپ = لینک نام برند؛ contact در هر دو نما موجود است.
 // برچسب‌ها منبع یکی برای لینک ناوبری و عنوان placeholder بخش‌ها (ticket 04/F4).
