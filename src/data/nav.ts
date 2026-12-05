@@ -3,11 +3,9 @@ import { projects } from "./projects.ts";
 import { research } from "./research.ts";
 import { skills } from "./skills.ts";
 
-// قاعده Q17: اعداد روایی/شمارنده → رقم فارسی. فقط number می‌گیرد تا هرگز
-// به شناسه/نسخه/URL فنی (که لاتین می‌مانند) اعمال نشود.
-export function toPersianDigits(value: number): string {
-  return String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-}
+// بازصادر (ticket 06): تعریف به format.ts منتقل شد تا ابزار نمایش در ماژول
+// ناوبری نماند؛ مصرف‌کننده‌های موجود همان nav.ts را import می‌کنند (S3: حفظ alias).
+export { toPersianDigits } from "./format.ts";
 
 export interface NavItem {
   id: string;

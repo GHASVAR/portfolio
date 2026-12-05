@@ -4,6 +4,7 @@ export type SkillLevel = "learning" | "developing" | "mastered";
 
 export type ResearchKind =
   | "article-review"
+  | "report-review"
   | "case-study"
   | "analytical-note"
   | "independent-research";
@@ -23,7 +24,6 @@ export interface ResearchItem {
   kind: ResearchKind;
   category?: string;
   summary?: string;
-  insight?: string;
   sourceUrl?: string;
   date?: string;
 }

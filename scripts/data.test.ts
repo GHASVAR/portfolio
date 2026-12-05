@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { areasOfInterest } from "../src/data/areasOfInterest.ts";
+import { formatResearchDate } from "../src/data/format.ts";
 import { projects } from "../src/data/projects.ts";
-import { research } from "../src/data/research.ts";
+import { kindLabels, research } from "../src/data/research.ts";
 import { skills } from "../src/data/skills.ts";
 import { navItems, identityCounts, toPersianDigits } from "../src/data/nav.ts";
 import { validateData, validateDataset } from "../src/data/validate.ts";
@@ -69,4 +70,53 @@ test("شمارنده‌های ناوبری از طول داده مشتق‌ان�
   });
   assert.equal(identityCounts.research, research.length);
   assert.equal(identityCounts.projects, projects.length);
+});
+
+test("داده‌ی پژوهش ticket 06: ۴ id تأییدشده، ۲ مرور گزارش + ۲ مرور مقاله", () => {
+  assert.deepEqual(
+    research.map((i) => i.id),
+    [
+      "r-ama-marketing-ai",
+      "r-wef-future-jobs",
+      "r-kellogg-human-or-ai",
+      "r-kellogg-human-edge",
+    ],
+  );
+  assert.deepEqual(
+    research.map((i) => i.kind),
+    ["report-review", "report-review", "article-review", "article-review"],
+  );
+});
+
+test("report-review نوع معتبری است و رد نمی‌شود (آیتم ساختگی، مستقل از داده)", () => {
+  const ok = { id: "r-synthetic", title: "عنوان", kind: "report-review" as const };
+  assert.doesNotThrow(() => validateDataset(projects, [ok], skills));
+});
+
+test("نگاشت برچسب فارسی برای همه‌ی kindها کامل است", () => {
+  assert.deepEqual(kindLabels, {
+    "article-review": "مرور مقاله",
+    "report-review": "مرور گزارش",
+    "case-study": "مطالعه موردی",
+    "analytical-note": "یادداشت تحلیلی",
+    "independent-research": "پژوهش مستقل",
+  });
+});
+
+test("تاریخ میلادی با نام ماه فارسی و رقم فارسی (تصمیم ticket 06)", () => {
+  assert.equal(formatResearchDate("2026-10-08"), "۸ اکتبر ۲۰۲۶");
+  assert.equal(formatResearchDate("2025-01"), "ژانویه ۲۰۲۵");
+  assert.equal(formatResearchDate("2026-01-01"), "۱ ژانویه ۲۰۲۶");
+});
+
+test("تاریخ نامعتبر پژوهش → خطا (S4: ۱۳ ماه یا روز صفر رد می‌شود)", () => {
+  const badMonth = [{ ...research[0], date: "2025-13" }];
+  assert.throws(() => validateDataset(projects, badMonth, skills), /تاریخ نامعتبر/);
+  const badDay = [{ ...research[0], date: "2025-01-00" }];
+  assert.throws(() => validateDataset(projects, badDay, skills), /تاریخ نامعتبر/);
+});
+
+test("آیتم پژوهش بدون لینک/تاریخ/خلاصه معتبر است (کارت ناقص نمی‌شود)", () => {
+  const bare = { id: "r-bare", title: "عنوان", kind: "article-review" as const };
+  assert.doesNotThrow(() => validateDataset(projects, [bare], skills));
 });

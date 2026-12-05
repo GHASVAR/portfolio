@@ -7,10 +7,13 @@ const STATUSES: Status[] = ["completed", "in-progress", "planned"];
 const LEVELS: SkillLevel[] = ["learning", "developing", "mastered"];
 const KINDS: ResearchKind[] = [
   "article-review",
+  "report-review",
   "case-study",
   "analytical-note",
   "independent-research",
 ];
+
+const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 
 export function validateDataset(
   p: Project[],
@@ -33,6 +36,10 @@ export function validateDataset(
   for (const item of r) {
     if (!KINDS.includes(item.kind))
       errors.push(`نوع نامعتبر در پژوهش ${item.id}: ${item.kind}`);
+    if (item.date && !DATE_RE.test(item.date))
+      errors.push(
+        `تاریخ نامعتبر در پژوهش ${item.id}: «${item.date}» (منتظر YYYY-MM یا YYYY-MM-DD)`,
+      );
   }
 
   const seenSkillIds = new Set<string>();
