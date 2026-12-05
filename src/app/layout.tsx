@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { validateData } from "@/data/index.ts";
 import "./globals.css";
+
+// اعتبارسنجی صداقت در build/dev: شناسه ناموجود یا enum باطل = خطای build.
+validateData();
 
 const vazir = localFont({
   src: [
