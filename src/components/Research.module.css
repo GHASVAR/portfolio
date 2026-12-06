@@ -1,9 +1,20 @@
+/* تیکت ۱۶ — ردیف‌های آرشیو: مویرد طلایی بین سطرهای پژوهش، نه کارت‌های تکراری */
+.research {
+  position: relative;
+}
+
 .inner {
+  position: relative;
+  z-index: 1;
   width: var(--container);
   margin-inline: auto;
   display: grid;
   gap: var(--space-4);
   padding-block: var(--space-7);
+}
+
+.spanAll {
+  grid-column: 1 / -1;
 }
 
 .title {
@@ -13,25 +24,43 @@
   line-height: 1.4;
 }
 
-/* رشدپذیر: auto-fit بدون سقف (قاعده ticket 06: شبکه flow بدون سقف ۳×۴) */
-.grid {
+.rows {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
 }
 
-.card {
-  border: 1px solid rgb(27 29 34 / 0.18);
+/* ردیف editorial: شماره | بدنه | منبع؛ جداکننده مویرد به‌جای border کامل کارت */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid rgb(27 29 34 / 0.14);
   border-radius: 0.75rem;
-  padding: var(--space-4);
-  /* shortcut: سطح نیمه‌شفاف موقت کارت‌ها؛ نهایی‌سازی در کالیبراسیون بصری ticket 09 */
-  background: rgb(255 255 255 / 0.35);
+}
+
+.row:first-child {
+  border-block-start: 1px solid rgb(201 154 75 / 0.35);
+}
+
+.idx {
+  font-size: var(--fs-numeral-sm);
+  font-weight: 900;
+  opacity: 0.5;
+}
+
+/* جزئیات مکمل hover: شماره پررنگ می‌شود (fx.lift ارتفاع/سایه را می‌دهد) */
+.row:hover .idx,
+.row:focus-within .idx {
+  opacity: 1;
+}
+
+.body {
   display: grid;
   gap: var(--space-2);
-  align-content: start;
+  min-width: 0;
 }
 
 .meta {
@@ -39,51 +68,63 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2);
+  column-gap: var(--space-3);
   font-size: var(--fs-small);
 }
 
-/* brick روی کارت سفید-نیمه‌شفاف ≈ کاغذ (۵.۱) — AA برای متن برچسب */
+/* brick روی کاغذ ≈ ۵.۱ — AA برای متن برچسب */
 .kind {
   color: var(--color-brick);
   font-weight: 700;
 }
 
-.date {
+.date,
+.category {
   color: var(--fg-muted); /* ink-soft/paper ≈ 5.7 — AA */
 }
 
-.cardTitle {
+.date::before,
+.category::before {
+  content: "·";
+  margin-inline-end: var(--space-3);
+  color: var(--color-gold); /* جداکننده تزئینی */
+}
+
+.rowTitle {
   margin: 0;
   font-size: var(--fs-body);
   font-weight: 700;
   line-height: 1.5;
 }
 
-.cardTitle::after {
-  content: "";
-  display: block;
-  width: 2.5rem;
-  height: 2px;
-  margin-block-start: var(--space-2);
-  background: var(--color-gold); /* فقط تزئینی (gold/paper ≈ 2.0) */
-}
-
-.category {
-  margin: 0;
-  font-size: var(--fs-small);
-  color: var(--fg-muted);
-}
-
 .summary {
   margin: 0;
+  max-width: 52rem;
 }
 
+/* لینک منبع: همیشه کلیک‌پذیر مستقل، در انتهای ردیف (RTL: چپ) */
 .source {
   justify-self: start;
-  margin-block-start: var(--space-1);
+  align-self: start;
   color: var(--color-brick);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 64rem) {
+  .row {
+    grid-template-columns: 4.5rem 1fr 9rem;
+    column-gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .idx {
+    font-size: var(--fs-numeral-sm);
+  }
+
+  .source {
+    justify-self: end;
+  }
 }

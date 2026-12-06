@@ -1,5 +1,8 @@
 .hero {
+  /* fx.spotlight (هاله موس ticket 15) به position:relative + isolate نیاز دارد
+     که همین‌جا مالکیت دارد؛ fx فقط ::before را تعریف می‌کند */
   position: relative;
+  isolation: isolate;
 }
 
 /* پس‌زمینه اختصاصی Hero (کارگردانی بصری ۲۰۲۶-۱۲-۰۶): بال‌های نشان دانشگاه تهران
@@ -19,20 +22,10 @@
   width: min(56rem, 100%);
   height: auto;
   opacity: 0.18;
+  /* پارالاکس ±۶px با موس (تیکت ۱۵؛ --mx ثبت‌شده در fx.module.css، مرکز=بدون جابه‌جایی) */
+  transform: translate(calc((var(--mx) - 50vw) * 0.012), calc((var(--my) - 50vh) * 0.008));
   /* محو شدن لبه‌ها؛ نام و عنوان همیشه خوانا (اولویت مطلق کنتراست) */
   mask-image: radial-gradient(ellipse 72% 68% at 50% 45%, #000 52%, transparent 86%);
-}
-
-.binary {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--color-gold);
-}
-
-.binary text:nth-of-type(3n) {
-  fill: var(--color-paper);
 }
 
 .inner {
@@ -84,25 +77,11 @@
   justify-self: center;
   border: 1px solid rgb(232 224 207 / 0.25);
   border-radius: 0.75rem;
-  /* F8 (بدهی ticket 04، نهایی ticket 09): ق طلایی روی بدترین endpoint گرادیان
-     ≈ 6.2 و یادداشت dark-soft ≈ 7.9 — هر دو AA. */
+  /* گرادیان فقط پیش‌زمینه حین لود عکس (object-fit crop نسبت ۱۳۳۰×۱۵۹۲ به ۴/۵). */
   background: linear-gradient(160deg, var(--color-dark-lift), var(--color-dark));
-  display: grid;
-  place-content: center;
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.monogram {
-  font-size: clamp(4rem, 3rem + 6vw, 7rem);
-  font-weight: 700;
-  color: var(--color-gold);
-  line-height: 1;
-}
-
-.portraitNote {
-  font-size: var(--fs-small);
-  color: var(--fg-muted);
+  /* ارتفاع attribute روی img بر aspect-ratio اولویت دارد؛ height:auto لازم است. */
+  height: auto;
+  object-fit: cover;
 }
 
 .talk {
@@ -157,5 +136,48 @@
     position: absolute;
     inset-block-end: -2rem;
     inset-inline-start: 4vw;
+  }
+}
+
+/* تیکت ۲۰ — ورود اولیه Hero: CSS محض (قبل از hydration هم پخش می‌شود؛ بدون JS
+   محتوا دیده می‌شود). fade + translate کوتاه، Stagger ۹۰ms، بدون bounce/zoom. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+.text > *,
+.portrait,
+.talk {
+  animation: hero-in 0.7s ease-out backwards;
+}
+
+.text > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.text > :nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.text > :nth-child(4) {
+  animation-delay: 270ms;
+}
+
+.portrait {
+  animation-delay: 150ms;
+}
+
+.talk {
+  animation-delay: 330ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text > *,
+  .portrait,
+  .talk {
+    animation: none;
   }
 }

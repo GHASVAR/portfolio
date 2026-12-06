@@ -1,11 +1,22 @@
-/* ریتم تیره↔روشن از .surface-dark در globals؛ این ماژول فقط چیدمان */
+/* تیکت ۱۶ اصلاحی — پایان مینیمال: تیتر + سه راه ارتباطی؛ بدون سطر دعوت */
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
 .inner {
+  position: relative;
+  z-index: 1;
   width: var(--container);
   margin-inline: auto;
   display: grid;
   gap: var(--space-4);
   /* padding-block بزرگ‌تر عمدی است: تنفس انتهای صفحه پیش از Footer */
   padding-block: var(--space-8);
+}
+
+.spanAll {
+  grid-column: 1 / -1;
 }
 
 .title {
@@ -20,7 +31,32 @@
   margin: 0;
   padding: 0;
   display: grid;
+  max-width: 46rem;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid rgb(232 224 207 / 0.14);
+}
+
+.entry:last-child {
+  border-block-end: 1px solid rgb(232 224 207 / 0.14);
+}
+
+/* شماره تماس LTR (تزئینی)؛ hover: پررنگ شدن + هاله روی خود لینک */
+.num {
+  font-size: var(--fs-numeral-sm);
+  font-weight: 900;
+  opacity: 0.45;
+}
+
+.entry:hover .num,
+.entry:focus-within .num {
+  opacity: 1;
 }
 
 /* paper روی dark ≈ ۱۳.۵ — AA؛ focus ring طلائی از surface-dark */

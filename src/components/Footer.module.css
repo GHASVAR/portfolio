@@ -13,6 +13,13 @@
   padding-block: var(--space-5);
 }
 
+/* شماره تزئینی پایانی — کوچک و کم‌رنگ، Footer ساده می‌ماند */
+.num {
+  font-size: var(--fs-small);
+  font-weight: 900;
+  opacity: 0.45;
+}
+
 .copy {
   margin: 0;
   font-size: var(--fs-small);

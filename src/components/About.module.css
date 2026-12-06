@@ -1,9 +1,18 @@
+/* تیکت ۱۶ — About به‌عنوان شروع روایت: ترکیب‌بندی نامتقارن editorial + تایم‌لاین طلایی */
+.about {
+  position: relative;
+  /* rail و لایه scoped نباید بیرون بزنند */
+  overflow: hidden;
+}
+
 .inner {
+  position: relative;
+  z-index: 1;
   width: var(--container);
   margin-inline: auto;
   display: grid;
   gap: var(--space-4);
-  padding-block: var(--space-7);
+  padding-block: var(--space-8) var(--space-7);
 }
 
 .title {
@@ -13,8 +22,33 @@
   line-height: 1.4;
 }
 
-/* shortcut: سقف 46rem برای خوانایی خطوط فارسی (سطر خیلی بلند چشم را گم می‌کند)؛
-   بازنگری در کالیبراسیون بصری ticket 09. */
+/* ماژول‌محور تا در grid دسکتاپ بتوان ستون کامل داد (کلاس ظاهری از fx می‌آید) */
+.eyebrow {
+  display: block;
+}
+
+/* سطر نمایشی روایت — بزرگ و شاخص، اما خوانا (بی‌خطر بودن نسبت به bio مهم‌تر است) */
+.display {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.lead {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-end: var(--space-4);
+}
+
+/* جزئیات طلایی: مویرد بالایی (به‌جای کارت/خط تکراری) */
+.hairline {
+  border-block-start: 1px solid rgb(201 154 75 / 0.35);
+  padding-block-start: var(--space-4);
+}
+
+/* shortcut: سقف 46rem برای خوانایی خطوط فارسی (سطر خیلی بلند چشم را گم می‌کند) */
 .bio,
 .para {
   margin: 0;
@@ -25,6 +59,65 @@
   font-size: var(--fs-body);
 }
 
+.sub {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--fg-muted); /* ink-soft/paper ≈ 5.7 — AA */
+}
+
+/* ===== تایم‌لاین ===== */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  position: relative;
+  padding-inline-start: 3rem;
+}
+
+.rail {
+  position: absolute;
+  inset-block: 0.4rem;
+  inset-inline-start: 0.55rem;
+  width: 2px;
+  background: rgb(201 154 75 / 0.2);
+  list-style: none;
+}
+
+/* progress: با IntersectionObserver (RevealLayer) --tl از 0 تا 1 */
+.railFill {
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+  transform-origin: top;
+  transform: scaleY(var(--tl));
+}
+
+.dot {
+  position: absolute;
+  inset-inline-start: -2.6rem;
+  inset-block-start: 0.55rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-gold);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stepNum {
+  font-size: var(--fs-numeral-sm);
+  opacity: 0.55; /* تزئینی */
+  font-weight: 900;
+}
+
 /* نشان واقعی دانشگاه کنار پاراگراف تحصیلی (کارگردانی بصری ۲۰۲۶-۱۲-۰۶) */
 .emblem {
   float: inline-start;
@@ -32,4 +125,27 @@
   height: 3.5rem;
   margin-inline-end: var(--space-3);
   margin-block-end: var(--space-2);
+}
+
+@media (min-width: 64rem) {
+  /* نامتقارن: ستون روایت باریک‌تر، تایم‌لاین پهن‌تر */
+  .inner {
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .eyebrow,
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .lead {
+    grid-column: 1;
+  }
+
+  .sub,
+  .timeline {
+    grid-column: 2;
+  }
 }
