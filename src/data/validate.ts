@@ -1,11 +1,20 @@
 import { projects, statusLabels } from "./projects.ts";
 import { research } from "./research.ts";
 import { skills } from "./skills.ts";
-import type { Project, ResearchItem, Skill, Status, SkillLevel, ResearchKind } from "./types.ts";
+import type {
+  Project,
+  ResearchItem,
+  Skill,
+  SkillCategory,
+  Status,
+  SkillLevel,
+  ResearchKind,
+} from "./types.ts";
 
 // STATUS تک‌منبع (C3 ticket 07→09): از همان statusLabels مشتق می‌شود.
 const STATUSES = Object.keys(statusLabels) as Status[];
 const LEVELS: SkillLevel[] = ["learning", "developing", "mastered"];
+const CATEGORIES: SkillCategory[] = ["technical", "managerial"];
 const KINDS: ResearchKind[] = [
   "article-review",
   "report-review",
@@ -58,6 +67,8 @@ export function validateDataset(
     seenSkillIds.add(skill.id);
     if (!LEVELS.includes(skill.level))
       errors.push(`سطح نامعتبر در مهارت ${skill.id}: ${skill.level}`);
+    if (!CATEGORIES.includes(skill.category))
+      errors.push(`دسته نامعتبر در مهارت ${skill.id}: ${skill.category}`);
     if (skill.evidence && !itemIds.has(skill.evidence))
       errors.push(
         `شاهد مهارت ${skill.id} به شناسه ناموجود «${skill.evidence}» ارجاع می‌دهد`,

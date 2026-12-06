@@ -5,7 +5,7 @@ import { areasOfInterest } from "../src/data/areasOfInterest.ts";
 import { formatResearchDate } from "../src/data/format.ts";
 import { projects, statusLabels } from "../src/data/projects.ts";
 import { kindLabels, research } from "../src/data/research.ts";
-import { skills, levelLabels } from "../src/data/skills.ts";
+import { skills, categoryLabels, levelLabels } from "../src/data/skills.ts";
 import {
   contactMethods,
   copyrightNotice,
@@ -182,6 +182,26 @@ test("evidence در v1 روی هیچ مهارتی ثبت نشده (تصمیم ع
   for (const s of skills) assert.equal(s.evidence, undefined, s.id);
 });
 
+test("دسته نامعتبر مهارت → خطا (تیکت ۱۶)", () => {
+  const bad = [{ ...skills[0], category: "design" as never }];
+  assert.throws(() => validateDataset(projects, research, bad), /دسته نامعتبر/);
+});
+
+test("تفکیک تیکت ۱۶: فنی ۴ / مدیریتی ۳، هر مهارت دقیقاً یک دسته معتبر", () => {
+  const tech = skills.filter((s) => s.category === "technical");
+  const man = skills.filter((s) => s.category === "managerial");
+  assert.equal(tech.length + man.length, skills.length);
+  assert.deepEqual(
+    tech.map((s) => s.id),
+    ["s-python", "s-sql", "s-excel", "s-data-analysis"],
+  );
+  assert.equal(man.length, 3);
+  assert.deepEqual(categoryLabels, {
+    technical: "فنی و داده‌ای",
+    managerial: "مدیریتی و کسب‌وکار",
+  });
+});
+
 test("سه راه تماس از profile مشتق‌اند؛ GitHub و هیچ آدرس جدیدی نیست", () => {
   assert.deepEqual(
     contactMethods.map((m) => m.href),
@@ -193,6 +213,8 @@ test("سه راه تماس از profile مشتق‌اند؛ GitHub و هیچ آ�
   );
   assert.equal(contactMethods.length, 3);
   for (const m of contactMethods) assert.ok(!/github/i.test(m.href), m.id);
+  // ایمیل قدیمی (gmail) نباید به محتوای فعال برگردد
+  assert.ok(!/gmail/i.test(JSON.stringify(profile)), "email");
 });
 
 test("کپی‌رایت عیناً «© ۱۴۰۵ علی قسوری» بدون سال میلادی", () => {

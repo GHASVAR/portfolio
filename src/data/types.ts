@@ -2,6 +2,9 @@ export type Status = "completed" | "in-progress" | "planned";
 
 export type SkillLevel = "learning" | "developing" | "mastered";
 
+// تیکت ۱۶ — تفکیک فنی از مدیریتی (دسته‌بندی ساختاری، نه ادعای محتوایی)
+export type SkillCategory = "technical" | "managerial";
+
 export type ResearchKind =
   | "article-review"
   | "report-review"
@@ -33,6 +36,7 @@ export interface Skill {
   name: string;
   latinName?: string;
   level: SkillLevel;
+  category: SkillCategory;
   evidence?: string;
 }
 
