@@ -1,4 +1,4 @@
-import { about } from "@/data/about.ts";
+import { about, emblemAlt } from "@/data/about.ts";
 import { navLabel } from "@/data/nav.ts";
 import styles from "./About.module.css";
 
@@ -11,6 +11,16 @@ export function About() {
         {/* سفر یادگیری: روایت متنی؛ تایم‌لاین بصری نه (spec/ticket 05) */}
         {about.journey.map((p, i) => (
           <p key={i} className={styles.para}>
+            {/* نشان واقعی دانشگاه کنار پاراگراف تحصیلی (کارگردانی بصری ۲۰۲۶-۱۲-۰۶) */}
+            {i === 0 && (
+              <img
+                className={styles.emblem}
+                src="/ut-emblem.png"
+                width={240}
+                height={240}
+                alt={emblemAlt}
+              />
+            )}
             {p}
           </p>
         ))}

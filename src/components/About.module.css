@@ -24,3 +24,12 @@
 .bio {
   font-size: var(--fs-body);
 }
+
+/* نشان واقعی دانشگاه کنار پاراگراف تحصیلی (کارگردانی بصری ۲۰۲۶-۱۲-۰۶) */
+.emblem {
+  float: inline-start;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-inline-end: var(--space-3);
+  margin-block-end: var(--space-2);
+}
