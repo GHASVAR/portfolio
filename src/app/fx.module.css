@@ -1,0 +1,256 @@
+/* Ticket 15+16 — تک‌منبع بصری: لایه‌های تزئینی (باینری/هاله موس) + زبان مشترک
+   Editorial (شماره/eyebrow/reveal). سطح‌ها در globals با ~۹۷٪ opacity نیمه‌شفاف‌اند
+   تا لایه‌های fixed از زیر محتوا دیده شوند؛ کنتراست متن عملاً ثابت. */
+
+/* ثبت varها تا calc مختلط (px + vh) در gradient قطعی حل شود؛ JS مقادیر px ست می‌کند */
+@property --mx {
+  syntax: "<length>";
+  initial-value: 50vw;
+  inherits: true;
+}
+
+@property --my {
+  syntax: "<length>";
+  initial-value: 50vh;
+  inherits: true;
+}
+
+/* جابه‌جایی ثابت هر section برای هم‌ترازکردن gradient بخش با مختصات viewport */
+@property --sy {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: true;
+}
+
+/* ===== اعداد باینری: فقط چیدمان/عمق inline؛ رنگ/opacity/animation این‌جا ===== */
+.binary {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--color-gold);
+}
+
+.digit {
+  position: absolute;
+  font-family: ui-monospace, monospace;
+  /* تیکت ۲۲: --peak inline از جدول تصادفی هر رقم (۰.۰۶–۰.۱۴)؛
+     این opacity پایه، مقدار ایستا در reduced-motion است */
+  opacity: var(--peak, 0.1);
+  animation-name: drift;
+  animation-duration: var(--dur, 30s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--pk, var(--peak, 0.1));
+  }
+  82% {
+    opacity: var(--pk, var(--peak, 0.1));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+/* موبایل: کم‌تراکم (یک‌سوم حذف) — سبک‌تر مطابق بخش D */
+@media (max-width: 63.99rem) {
+  .digit:nth-child(4n) {
+    display: none;
+  }
+}
+
+/* نسخه scoped: همان کامپوننت، داخل section (section position:relative + overflow:hidden)
+   → تراکم Selective بدون ساخت لایه موازی جدید (تیکت ۱۶ / مرحله D) */
+.binarySc {
+  position: absolute;
+  z-index: 0;
+}
+
+/* ویترین (Projects) و پایان سینمایی (Contact) */
+.binaryDense {
+  opacity: 1;
+}
+
+/* تیکت ۲۲ — طلایی مات روی ذغال کمی واضح‌تر، بدون رقابت با محتوا */
+:global(.surface-dark) .binaryDense .digit {
+  --pk: calc(var(--peak, 0.1) * 1.8);
+}
+
+/* خط progress تایم‌لاین: JS متغیر --tl (0..1) را روی خود المان ست می‌کند؛
+   مصرف‌کننده (About) transform: scaleY(var(--tl)) را دارد. اینجا فقط ثبت type */
+@property --tl {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: false;
+}
+
+/* ===== زبان مشترک Editorial: شماره بخش LTR + eyebrow تیترها ===== */
+.numeral {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  color: var(--color-gold);
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* شماره‌ی پس‌زمینه (تزئینی، aria-hidden): طلایی بسیار کم‌رنگ */
+.numeralGhost {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0;
+  font-size: var(--fs-numeral);
+  opacity: var(--numeral-ghost-opacity, 0.1);
+  pointer-events: none;
+}
+
+/* eyebrow بالای تیترها (سطح تزئینی؛ gold/paper ≈ 2.0 → غیرمتن) */
+.eyebrow {
+  margin: 0;
+  color: var(--color-gold);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+}
+
+/* ===== هندل‌های موقعیت موس (روی :root: --mx/--my px و --gx/--gy درصد) ===== */
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    26rem circle at var(--mx, 50vw) var(--my, 50vh),
+    rgb(201 154 75 / 0.1),
+    transparent 70%
+  );
+}
+
+.spotOn {
+  opacity: 1;
+}
+
+/* هاله موس داخل یک section (روی خود section، پشت محتوا): section باید
+   position:relative و isolate باشد تا z-index:-1 از آن بیرون نزند */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    30rem circle at var(--mx) calc(var(--my) - var(--sy, 0px)),
+    rgb(201 154 75 / 0.08),
+    transparent 70%
+  );
+}
+
+/* ===== هاله طلایی داخل المان (کارت/لینک): ::before مختص این ماژول ===== */
+.glow {
+  position: relative;
+  /* disc 160٪ در لبه‌ها از element بیرون می‌زد و scrollWidth سراسری می‌ساخت */
+  overflow: hidden;
+  /* هاله بالای پس‌زمینه خود element و زیر محتوا می‌نشیند */
+  z-index: 0;
+}
+
+/* بدون z-index: کارت‌ها پس‌زمینه نیمه‌شفاف دارند؛ هاله بالای bg و زیر text (DOM order) می‌نشیند */
+.glow::before {
+  content: "";
+  position: absolute;
+  /* JS کسر بدون واحد (0..1) ست می‌کند → در percent تبدیل می‌شود */
+  left: calc(var(--gx, 0.5) * 100%);
+  top: calc(var(--gy, 0.5) * 100%);
+  width: 160%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(201 154 75 / 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.glow:hover::before {
+  opacity: 1;
+}
+
+/* نسخه پررنگ‌تر برای پس‌زمینه‌های تیره (لینک‌های Contact/Footer) */
+.glowStrong::before {
+  background: radial-gradient(closest-side, rgb(201 154 75 / 0.3), transparent 70%);
+}
+
+/* Tilt بسیار ملایم (≤۲٫۵ درجه) — هندسه کارت بدون چرخش محسوس */
+.tilt {
+  transform: perspective(60rem) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg));
+  transition: transform 0.3s ease;
+}
+
+/* lift فقط-ترجمه (کارت‌های شناور غیرکارتی مثل talk): بدون tilt */
+.hoverLift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hoverLift:hover {
+  transform: translateY(-3px);
+}
+
+/* lift + لبه طلایی مشترک کارت‌های چهار بخش کارتی؛ lift در .tilt (ترکیب با transform) */
+.lift {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.lift:hover {
+  border-color: rgb(201 154 75 / 0.45);
+  box-shadow: 0 0.5rem 1.25rem rgb(27 29 34 / 0.1);
+  transform: translateY(-4px);
+}
+
+.tilt.lift:hover {
+  transform: perspective(60rem) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg))
+    translateY(-4px);
+}
+
+/* لینک‌های ناوبری: خط‌زیرین طلایی از مرکز */
+.navLink {
+  transition: color 0.2s ease;
+}
+
+.navLink::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-block-start: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+}

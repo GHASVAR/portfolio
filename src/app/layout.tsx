@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile.ts";
 import { validateData } from "@/data/index.ts";
+import { CursorLayer } from "@/components/CursorLayer.tsx";
+import { RevealLayer } from "@/components/RevealLayer.tsx";
 import "./globals.css";
 
 // اعتبارسنجی صداقت در build/dev: شناسه ناموجود یا enum باطل = خطای build.
@@ -63,6 +65,9 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body className={vazir.variable}>
+        {/* تیکت ۱۹: لایه سراسری fixed حذف شد؛ ارقام فقط داخل هر section (BinaryLayer scoped) */}
+        <CursorLayer />
+        <RevealLayer />
         {children}
         <script
           type="application/ld+json"
