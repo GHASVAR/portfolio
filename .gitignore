@@ -5,3 +5,5 @@ next-env.d.ts
 *.tsbuildinfo
 /.scratch
 /.qoder
+/qa-shots
+/AGENTS.md
