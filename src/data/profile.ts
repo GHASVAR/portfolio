@@ -21,3 +21,10 @@ export const contactMethods = [
 
 // متن کپی‌رایت عیناً دیکته‌شده (رقم فارسی، بدون سال میلادی).
 export const copyrightNotice = "© ۱۴۰۵ علی قسوری";
+
+// ریزمتن‌های UI مشترک Contact/Footer/Hero/Research/Projects (منبع‌یکی، ticket 09).
+export const newWindowHint = "(باز شدن در پنجره جدید)";
+export const emailAria = (label: string) =>
+  `ارسال ایمیل به ${profile.faName}: ${label}`;
+export const externalAria = (label: string) =>
+  `${profile.faName} در ${label} ${newWindowHint}`;

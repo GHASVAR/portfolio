@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# shortcut: Sitemap تا تعیین دامنه/username نوشته نمی‌شود (canonical باز — تیکت ۰۹)

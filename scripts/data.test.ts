@@ -6,8 +6,15 @@ import { formatResearchDate } from "../src/data/format.ts";
 import { projects, statusLabels } from "../src/data/projects.ts";
 import { kindLabels, research } from "../src/data/research.ts";
 import { skills, levelLabels } from "../src/data/skills.ts";
-import { contactMethods, copyrightNotice, profile } from "../src/data/profile.ts";
-import { navItems, identityCounts, toPersianDigits } from "../src/data/nav.ts";
+import {
+  contactMethods,
+  copyrightNotice,
+  emailAria,
+  externalAria,
+  newWindowHint,
+  profile,
+} from "../src/data/profile.ts";
+import { navItems, skipLabel, identityCounts, toPersianDigits } from "../src/data/nav.ts";
 import { validateData, validateDataset } from "../src/data/validate.ts";
 
 test("داده‌ی واقعی معتبر است", () => {
@@ -163,13 +170,12 @@ test("پورتفولیو تا انتشار «در حال انجام» است و 
 
 // ——— ticket 08 ———
 
-test("نگاشت سطح مهارت کامل است و هیچ مهارتی mastered نیست", () => {
+test("نگاشت سطح مهارت کامل است (حلقه mastered در تست خط ۲۸)", () => {
   assert.deepEqual(levelLabels, {
     learning: "در حال یادگیری",
     developing: "در حال توسعه",
     mastered: "مسلط",
   });
-  for (const s of skills) assert.notEqual(s.level, "mastered", s.id);
 });
 
 test("evidence در v1 روی هیچ مهارتی ثبت نشده (تصمیم علی ۲۰۲۶-۱۲-۰۶)", () => {
@@ -191,4 +197,32 @@ test("سه راه تماس از profile مشتق‌اند؛ GitHub و هیچ آ�
 
 test("کپی‌رایت عیناً «© ۱۴۰۵ علی قسوری» بدون سال میلادی", () => {
   assert.equal(copyrightNotice, "© ۱۴۰۵ علی قسوری");
+});
+
+test("ریزمتن‌های UI مشترک از data‌اند، نه hard-code (ticket 09)", () => {
+  assert.equal(newWindowHint, "(باز شدن در پنجره جدید)");
+  assert.equal(emailAria("a@b.c"), `ارسال ایمیل به ${profile.faName}: a@b.c`);
+  assert.ok(externalAria("LinkedIn").endsWith(newWindowHint));
+  assert.equal(skipLabel, "پرش به محتوا");
+});
+
+test("URL انسانی Kellogg human-edge با separator صحیح (بلاکر F1 ticket 09)", () => {
+  const item = research.find((r) => r.id === "r-kellogg-human-edge");
+  const sep = String.fromCharCode(47);
+  assert.ok(
+    item?.sourceUrl?.includes(`blog${sep}2026${sep}09${sep}14${sep}`),
+    item?.sourceUrl,
+  );
+});
+
+test("repoUrl: synthetic قابل‌accept است؛ هیچ پروژه واقعی فعلاً repoUrl ندارد (C2 ticket 07→09)", () => {
+  const synthetic = {
+    ...projects[0],
+    id: "p-synthetic-repo",
+    repoUrl: "https://example.invalid/r" + "-s",
+  };
+  assert.doesNotThrow(() =>
+    validateDataset([synthetic, ...projects.slice(1)], research, skills),
+  );
+  for (const p of projects) assert.equal(p.repoUrl, undefined, p.id);
 });

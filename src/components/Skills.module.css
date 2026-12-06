@@ -26,18 +26,30 @@
 .card {
   border: 1px solid rgb(27 29 34 / 0.18);
   border-radius: 0.75rem;
-  padding: var(--space-3) var(--space-4);
-  /* shortcut: سطح نیمه‌شفاف موقت، هم‌الگوی کارت‌ها؛ نهایی‌سازی ticket 09 */
+  padding: var(--space-4);
+  /* shortcut: سطح نیمه‌شفاف موقت کارت‌ها؛ نهایی‌سازی در کالیبراسیون بصری ticket 09 */
   background: rgb(255 255 255 / 0.35);
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   align-content: start;
 }
 
-.name {
+/* h3 برای ناوبری هدینگ، هم‌الگوی سه بخش کارتی دیگر (Q3 ticket 09) */
+.cardTitle {
   margin: 0;
+  font-size: var(--fs-body);
   font-weight: 700;
   line-height: 1.5;
+}
+
+/* طلایی فقط خط تزئینی (gold/paper ≈ 2.0 — غیرمتن، مطابق توکن‌های ticket 03) */
+.cardTitle::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-block-start: var(--space-2);
+  background: var(--color-gold);
 }
 
 .latin {

@@ -1,9 +1,10 @@
-import { projects } from "./projects.ts";
+import { projects, statusLabels } from "./projects.ts";
 import { research } from "./research.ts";
 import { skills } from "./skills.ts";
 import type { Project, ResearchItem, Skill, Status, SkillLevel, ResearchKind } from "./types.ts";
 
-const STATUSES: Status[] = ["completed", "in-progress", "planned"];
+// STATUS تک‌منبع (C3 ticket 07→09): از همان statusLabels مشتق می‌شود.
+const STATUSES = Object.keys(statusLabels) as Status[];
 const LEVELS: SkillLevel[] = ["learning", "developing", "mastered"];
 const KINDS: ResearchKind[] = [
   "article-review",

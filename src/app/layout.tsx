@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { profile } from "@/data/profile.ts";
 import { validateData } from "@/data/index.ts";
 import "./globals.css";
 
@@ -22,14 +23,51 @@ export const metadata: Metadata = {
   title: "علی قسوری | مدیریت بازرگانی × فناوری",
   description:
     "پورتفولیوی علی قسوری، دانشجوی مدیریت بازرگانی دانشگاه تهران؛ تقاطع مدیریت بازرگانی و فناوری.",
+  // shortcut: URL مطلق OG/canonical تا تعیین username عمداً نصب نیست (تیکت ۰۹)؛
+  // در مرحله‌ی انتشار با دامنه‌ی واقعی جایگزین می‌شود.
+  openGraph: {
+    title: "علی قسوری | مدیریت بازرگانی × فناوری",
+    description:
+      "پورتفولیوی علی قسوری، دانشجوی مدیریت بازرگانی دانشگاه تهران؛ تقاطع مدیریت بازرگانی و فناوری.",
+    type: "website",
+    locale: "fa_IR",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "علی قسوری | مدیریت بازرگانی × فناوری",
+    description:
+      "پورتفولیوی علی قسوری، دانشجوی مدیریت بازرگانی دانشگاه تهران؛ تقاطع مدیریت بازرگانی و فناوری.",
+    images: ["/og.png"],
+  },
+  robots: { index: true, follow: true },
+  manifest: "/manifest.webmanifest",
 };
+
+// JSON-LD Person — فقط فیلدهای واقعی profile.ts (بدون url تا تعیین دامنه).
+const personLdJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.faName,
+  alternateName: profile.latinName,
+  jobTitle: profile.title,
+  alumniOf: { "@type": "EducationalOrganization", name: profile.university },
+  email: profile.email,
+  sameAs: [profile.linkedinUrl, profile.telegramUrl],
+});
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={vazir.variable}>{children}</body>
+      <body className={vazir.variable}>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: personLdJson }}
+        />
+      </body>
     </html>
   );
 }

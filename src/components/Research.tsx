@@ -1,5 +1,6 @@
 import { formatResearchDate } from "@/data/format.ts";
 import { navLabel } from "@/data/nav.ts";
+import { newWindowHint } from "@/data/profile.ts";
 import { kindLabels, research, sourceLabel } from "@/data/research.ts";
 import styles from "./Research.module.css";
 
@@ -27,7 +28,7 @@ export function Research() {
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${item.title} — ${sourceLabel} (باز شدن در پنجره جدید)`}
+                  aria-label={`${item.title} — ${sourceLabel} ${newWindowHint}`}
                 >
                   {sourceLabel}
                 </a>

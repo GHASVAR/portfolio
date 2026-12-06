@@ -9,7 +9,7 @@ export function SiteNav() {
         <a href="#hero" className={styles.brand}>
           {profile.faName}
         </a>
-        <ul className={styles.links}>
+        <ul className={styles.links} role="list">
           {navItems.map((item) => (
             <li key={item.id}>
               <a href={`#${item.id}`} className={styles.link}>

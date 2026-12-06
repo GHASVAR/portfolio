@@ -10,7 +10,7 @@ export function Skills() {
         <ul className={styles.grid} role="list">
           {skills.map((skill) => (
             <li key={skill.id} className={styles.card}>
-              <p className={styles.name}>
+              <h3 className={styles.cardTitle}>
                 {skill.name}
                 {/* نام لاتین داخل span دوجهته (قاعده Q17) */}
                 {skill.latinName && (
@@ -18,7 +18,7 @@ export function Skills() {
                     {skill.latinName}
                   </span>
                 )}
-              </p>
+              </h3>
               {/* بدون نوار درصدی (US8)؛ سطح همیشه متنی */}
               <span className={styles.level}>{levelLabels[skill.level]}</span>
             </li>

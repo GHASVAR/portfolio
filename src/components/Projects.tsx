@@ -1,4 +1,5 @@
 import { navLabel } from "@/data/nav.ts";
+import { newWindowHint } from "@/data/profile.ts";
 import { projects, repoLabel, statusLabels } from "@/data/projects.ts";
 import styles from "./Projects.module.css";
 
@@ -24,7 +25,7 @@ export function Projects() {
                   href={item.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${item.title} — ${repoLabel} (باز شدن در پنجره جدید)`}
+                  aria-label={`${item.title} — ${repoLabel} ${newWindowHint}`}
                 >
                   {repoLabel}
                 </a>

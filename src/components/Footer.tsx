@@ -1,4 +1,9 @@
-import { contactMethods, copyrightNotice } from "@/data/profile.ts";
+import {
+  contactMethods,
+  copyrightNotice,
+  emailAria,
+  externalAria,
+} from "@/data/profile.ts";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -15,7 +20,7 @@ export function Footer() {
                   className={`${styles.link} tech`}
                   dir="ltr"
                   href={m.href}
-                  aria-label={`ارسال ایمیل: ${m.label}`}
+                  aria-label={emailAria(m.label)}
                 >
                   {m.label}
                 </a>
@@ -26,7 +31,7 @@ export function Footer() {
                   href={m.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${m.label} (باز شدن در پنجره جدید)`}
+                  aria-label={externalAria(m.label)}
                 >
                   {m.label}
                 </a>

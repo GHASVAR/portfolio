@@ -1,4 +1,4 @@
-import { contactMethods, profile } from "@/data/profile.ts";
+import { contactMethods, emailAria, externalAria } from "@/data/profile.ts";
 import { navLabel } from "@/data/nav.ts";
 import styles from "./Contact.module.css";
 
@@ -16,7 +16,7 @@ export function Contact() {
                   className={`${styles.link} tech`}
                   dir="ltr"
                   href={m.href}
-                  aria-label={`ارسال ایمیل به ${profile.faName}: ${m.label}`}
+                  aria-label={emailAria(m.label)}
                 >
                   {m.label}
                 </a>
@@ -27,7 +27,7 @@ export function Contact() {
                   href={m.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${profile.faName} در ${m.label} (باز شدن در پنجره جدید)`}
+                  aria-label={externalAria(m.label)}
                 >
                   {m.label}
                 </a>

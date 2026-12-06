@@ -3,7 +3,8 @@
   width: var(--container);
   margin-inline: auto;
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  /* padding-block بزرگ‌تر عمدی است: تنفس انتهای صفحه پیش از Footer */
   padding-block: var(--space-8);
 }
 
@@ -27,6 +28,7 @@
   display: inline-block;
   font-size: var(--fs-body);
   font-weight: 700;
+  overflow-wrap: anywhere; /* ایمیل بلند در viewport باریک/زوم ۲۰۰٪ (ticket 09) */
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: var(--color-gold); /* تزئینی */

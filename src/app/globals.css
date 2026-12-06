@@ -1,21 +1,18 @@
 /* ===== Design Tokens — جهت B (تأییدشده) =====
    نسبت‌های کنتراست محاسبه‌شده (WCAG AA، عددی):
-   ink روی paper ≈ 13.0 | paper روی dark ≈ 13.5 | gold روی dark ≈ 6.9
+   ink روی paper ≈ 12.8 (محاسبه‌شده) | paper روی dark ≈ 13.5 | gold روی dark ≈ 6.9
    gold روی paper ≈ 2.0 (فقط تزئینی/غیرمتن) | brick روی paper ≈ 5.1 | brick روی dark ≈ 2.7 (تزئینی)
-   ink-soft روی paper ≈ 5.7 | dark-soft روی dark ≈ 8.4
-   نهایی‌سازی هکس‌ها و سنجش مرورگری: ticket 09 */
+   ink-soft روی paper ≈ 5.7 | dark-soft روی dark ≈ 8.4 */
 :root {
   --color-paper: #e8e0cf;
-  --color-sand: #d9c7a9;
   --color-ink: #1b1d22;
   --color-ink-soft: #59544c;
   --color-dark: #16181d;
+  /* endpoint روشن گرادیان پرتره Hero؛ gold/این‌رنگ ≈ 6.2 — AA (F8 ticket 09) */
+  --color-dark-lift: #202329;
   --color-dark-soft: #b9b2a3;
   --color-gold: #c99a4b;
   --color-brick: #8c4a38;
-  /* سémantic بازار — فقط برای داده‌ی مالی، نه وضعیت پروژه‌ها (Q2/US6) */
-  --color-market-up: #2e9e5b;
-  --color-market-down: #c0392b;
   /* برچسب وضعیت پروژه: متن همیشه ink + برچسب متنی الزامی؛ فقط پس‌زمینه فرق می‌کند */
   --status-completed-bg: #d8cbb0;
   --status-progress-bg: #e4cda8;
@@ -44,9 +41,9 @@
      را می‌گیرد. اگر محتوای هدر عوض شد، دوباره اندازه‌گیری و همین‌جا به‌روز شود. */
   --header-h: 5.25rem;
 
-  /* shortcut: متغیر CSS در media query قابل استفاده نیست؛ breakpoints اولیه
-     40rem/64rem/80rem به‌صورت literal در کامپوننت‌ها. نهایی‌سازی با تست
-     چیدمان واقعی — ticket 09. */
+  /* breakpoints نهایی (تأیید با تست چیدمان واقعی ticket 09): فقط 64rem و 80rem
+     — متغیر CSS در media query قابل استفاده نیست، پس literal در کامپوننت‌ها.
+     40rem هیچ‌گاه استفاده نمی‌شد و از تعهد حذف شد (تصمیم علی ۲۰۲۶-۱۲-۰۶). */
 }
 
 *,
@@ -86,8 +83,28 @@ body {
   --fg-muted: var(--color-ink-soft);
 }
 
-section[id] {
+section[id],
+main[id] {
   scroll-margin-top: var(--header-h);
+}
+
+/* Skip link (US15 ticket 09): فقط با focus کیبورد نمایان می‌شود */
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: 50%;
+  z-index: 50;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transform: translate(-50%, -250%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
 }
 
 /* ابزار اعداد/عبارات فنی دوجهته (قاعده Q17): <span dir="ltr" class="tech"> */

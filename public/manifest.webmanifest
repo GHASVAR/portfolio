@@ -1,0 +1,10 @@
+{
+  "name": "علی قسوری",
+  "short_name": "علی قسوری",
+  "lang": "fa",
+  "dir": "rtl",
+  "display": "minimal-ui",
+  "background_color": "#16181d",
+  "theme_color": "#16181d",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

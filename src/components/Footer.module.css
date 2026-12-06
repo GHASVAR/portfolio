@@ -30,6 +30,7 @@
 
 .link {
   font-size: var(--fs-small);
+  overflow-wrap: anywhere;
   color: var(--color-paper);
   text-decoration: underline;
   text-underline-offset: 3px;

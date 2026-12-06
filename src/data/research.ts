@@ -54,7 +54,8 @@ export const research: ResearchItem[] = [
     category: "مدیریت و رهبری",
     summary:
       "نوشته‌ای در خبرنامه رهبری دانشکده کلوگ از Francesca Cornelli، دانشکده کلوگ، و David Kabiller، هم‌بنیان‌گذار AQR. استدلال آن‌ها این است که حتی در سرمایه‌گذاری کمّی، با گسترش هوش مصنوعی مزیت ماندگار به سمت خلاقیت و هوش هیجانی می‌رود — و این‌ها استعداد ذاتی نیستند بلکه مهارت‌هایی‌اند که در دانشگاه و سازمان می‌توان پرورششان داد. مقاله به پژوهش William Brady هم اشاره می‌کند: اثر هوش مصنوعی بر همدلی ثابت نیست و به طراحی ابزار و فرهنگ سازمانی اطرافش بستگی دارد.",
-    sourceUrl: "https://www.kellogg.northwestern.edu/news/blog/2026-09-14/ai-dfc-kabiller/",
+    sourceUrl:
+      "https://www.kellogg.northwestern.edu/news/blog/2026/09/14/ai-dfc-kabiller/",
     date: "2026-09-14",
   },
 ];

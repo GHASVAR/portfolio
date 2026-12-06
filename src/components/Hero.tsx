@@ -1,6 +1,9 @@
-import { profile } from "@/data/profile.ts";
+import { contactMethods, externalAria, profile } from "@/data/profile.ts";
 import { identityCounts, toPersianDigits } from "@/data/nav.ts";
 import styles from "./Hero.module.css";
+
+// دو لینک خارجی شناور = عضو ۲ و ۳ contactMethods (تک‌منبع؛ code-review 09).
+const socials = contactMethods.filter((m) => m.id !== "email");
 
 export function Hero() {
   return (
@@ -25,7 +28,7 @@ export function Hero() {
 
         <aside className={styles.talk}>
           <p className={styles.talkTitle}>بیا صحبت کنیم</p>
-          <ul className={styles.talkList}>
+          <ul className={styles.talkList} role="list">
             <li>
               <a
                 className={`${styles.talkLink} tech`}
@@ -35,30 +38,20 @@ export function Hero() {
                 {profile.email}
               </a>
             </li>
-            <li>
-              <a
-                className={`${styles.talkLink} tech`}
-                dir="ltr"
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${profile.faName} در لینکدین`}
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                className={`${styles.talkLink} tech`}
-                dir="ltr"
-                href={profile.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${profile.faName} در تلگرام`}
-              >
-                Telegram
-              </a>
-            </li>
+            {socials.map((m) => (
+              <li key={m.id}>
+                <a
+                  className={`${styles.talkLink} tech`}
+                  dir="ltr"
+                  href={m.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={externalAria(m.label)}
+                >
+                  {m.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </aside>
       </div>

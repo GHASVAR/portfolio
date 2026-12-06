@@ -27,7 +27,7 @@
   border: 1px solid rgb(27 29 34 / 0.18);
   border-radius: 0.75rem;
   padding: var(--space-4);
-  /* shortcut: سطح نیمه‌شفاف موقت، هم‌راستا با کارت Areas/Research؛ نهایی‌سازی ticket 09 */
+  /* shortcut: سطح نیمه‌شفاف موقت کارت‌ها؛ نهایی‌سازی در کالیبراسیون بصری ticket 09 */
   background: rgb(255 255 255 / 0.35);
   display: grid;
   gap: var(--space-2);

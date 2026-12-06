@@ -15,6 +15,9 @@ export interface NavItem {
 
 export const contactLabel = "تماس";
 
+// Skip link (US15/a11y ticket 09): لینک اولِ صفحه به #main.
+export const skipLabel = "پرش به محتوا";
+
 // برچسب بخش از همان navItems (منبع یکی؛ code-review F4).
 export function navLabel(id: string): string {
   return navItems.find((n) => n.id === id)?.label ?? id;
