@@ -41,7 +41,8 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
-  manifest: "/manifest.webmanifest",
+  // shortcut: پیشوند دستی چون Next basePath را روی لینک manifest نمی‌گذارد؛ هم‌مسیر با basePath در next.config.ts.
+  manifest: "/portfolio/manifest.webmanifest",
 };
 
 // JSON-LD Person — فقط فیلدهای واقعی profile.ts (بدون url تا تعیین دامنه).

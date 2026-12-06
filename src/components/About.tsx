@@ -11,11 +11,11 @@ export function About() {
         {/* سفر یادگیری: روایت متنی؛ تایم‌لاین بصری نه (spec/ticket 05) */}
         {about.journey.map((p, i) => (
           <p key={i} className={styles.para}>
-            {/* نشان واقعی دانشگاه کنار پاراگراف تحصیلی (کارگردانی بصری ۲۰۲۶-۱۲-۰۶) */}
+            {/* نشان واقعی دانشگاه کنار پاراگراف تحصیلی؛ src دستی با basePath در next.config.ts هم‌مسیر است */}
             {i === 0 && (
               <img
                 className={styles.emblem}
-                src="/ut-emblem.png"
+                src="/portfolio/ut-emblem.png"
                 width={240}
                 height={240}
                 alt={emblemAlt}

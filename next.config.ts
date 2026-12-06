@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  // shortcut: basePath فعلاً خالی است؛ <username>/portfolio در ticket 09 و پس از ساخت حساب GitHub تنظیم و ثبت می‌شود.
+  basePath: "/portfolio",
+  // مخزن عمومی «portfolio» در GitHub Pages (تصویب ticket 12/13)؛ با تغییر نام مخزن، این مقدار و پیشوندهای دستی img در Hero/About باید همزمان عوض شوند.
 };
 
 export default nextConfig;

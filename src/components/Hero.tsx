@@ -29,7 +29,8 @@ export function Hero() {
       {/* تزئینی: بال‌های واقعی نشان دانشگاه تهران — استخراج پیکسلی از لوگوی رسمی
           (کامپوننت متصل، تک‌رنگ طلایی، هندسه بدون تغییر) + بافت باینری. */}
       <div className={styles.backdrop} aria-hidden="true">
-        <img className={styles.wings} src="/ut-wings.png" width={662} height={339} alt="" />
+        {/* shortcut: src دستی با basePath در next.config.ts هم‌مسیر است؛ Next روی img خام پیشوند نمی‌گذارد. */}
+        <img className={styles.wings} src="/portfolio/ut-wings.png" width={662} height={339} alt="" />
         <svg className={styles.binary} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
           {BINARY.map(([x, y, ch, s, o]) => (
             <text key={`${x}-${y}-${ch}`} x={x} y={y} fontSize={s} opacity={o}>
